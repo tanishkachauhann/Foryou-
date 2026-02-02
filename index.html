@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine? ❤️</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #ffeef2;
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+        .container {
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(214, 51, 132, 0.2);
+            z-index: 10;
+            max-width: 85%;
+            border: 2px solid #ffcad4;
+        }
+        h1 { color: #d63384; transition: 0.3s; }
+        .buttons {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            min-height: 150px;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: bold;
+        }
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+        }
+        #noBtn {
+            background-color: #f8edeb;
+            color: #d63384;
+            white-space: nowrap;
+        }
+        /* Floating heart animation */
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            user-select: none;
+            pointer-events: none;
+            animation: float 3s linear forwards;
+        }
+        @keyframes float {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+        }
+        /* Bouncing celebration */
+        .bounce { animation: bounce 0.8s infinite; }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainContainer">
+        <h1 id="questionText">Shubham, Will you be my Valentine? ❤️</h1>
+        <div class="buttons">
+            <button id="yesBtn" onclick="celebrate()">Yes!</button>
+            <button id="noBtn" onmouseover="moveButton()">No</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        
+        const phrases = [
+            "Are you sure? 🥺", "Really? 😭", "Think again!", "No escape!", 
+            "Nice try 😉", "Are you heartless? 💔", "I'll be very sad...", 
+            "Don't do this! 🛑", "I'm gonna cry...", "Wrong button! ↗️",
+            "Is that your final answer?", "Absolute not?", "Error 404: No not found",
+            "Just click Yes! ✨", "You're making this hard!", "Look how big 'Yes' is!"
+        ];
+        
+        let phraseIndex = 0;
+        let yesSize = 1.2;
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '100vh';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.duration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 3000);
+        }
+
+        function moveButton() {
+            noBtn.style.position = 'absolute';
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+            
+            noBtn.innerText = phrases[phraseIndex];
+            phraseIndex = (phraseIndex + 1) % phrases.length;
+
+            yesSize += 0.15;
+            yesBtn.style.fontSize = `${yesSize}rem`;
+            yesBtn.style.padding = `${15 + (yesSize * 2)}px ${30 + (yesSize * 5)}px`;
+            
+            // Add a burst of hearts when they try to say no!
+            for(let i=0; i<5; i++) createHeart();
+        }
+
+        function celebrate() {
+            // Stop hearts from bottom, start explosion
+            document.getElementById('mainContainer').innerHTML = `
+                <h1 class="bounce" style="font-size: 3.5rem;">Yay! I knew it! 🥳❤️</h1>
+                <p style="font-size: 1.5rem;">You just made my entire year!</p>
+                <div style="font-size: 6rem;">💖💐✨💍</div>
+                <button onclick="location.reload()" style="margin-top:30px; background:#f0f0f0; font-size: 1rem; padding:10px 20px;">Restart</button>
+            `;
+            
+            // Celebration heart shower
+            setInterval(createHeart, 100);
+        }
+    </script>
+</body>
+</html>
